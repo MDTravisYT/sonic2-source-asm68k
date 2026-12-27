@@ -1,0 +1,1 @@
+"_buildtools\asm68k" /k /g /l /o ae-,c+ %1.asm,_built\_obj\%1.o
