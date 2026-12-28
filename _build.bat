@@ -6,6 +6,7 @@ SET LINK="_buildtools\psylink.exe"
 
 if not exist _built mkdir _built
 if not exist _built\_obj mkdir _built\_obj
+if not exist _built\_obj\DATA mkdir _built\_obj\DATA
 
 call %M68K% MAIN
 call %M68K% INT
@@ -138,4 +139,16 @@ call %M68K% SCORE
 call %M68K% EDIT
 call %M68K% DEVTBL
 
-rem %LINK% /p /m @_link.l,_built\SONIC2.BIN,_built\SONIC2.SYM,_built\SONIC2.MAP
+call %M68K% STEP
+call %M68K% RDAI
+call %M68K% FJUMP
+call %M68K% TSWITCH
+call %M68K% TUTA
+
+call %M68K% TBL
+call %M68K% TBL2
+call %M68K% ACTTBL
+call %M68K% RINGACT
+call %M68K% DATA\DATA
+
+%LINK% /p /m @_link.l,_built\SONIC2.BIN,_built\SONIC2.SYM,_built\SONIC2.MAP
