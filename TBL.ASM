@@ -3,7 +3,7 @@
 ;	EXEOBJ
 ;	OBJFILE	"tbl.exe"
 
-	section	code
+	section	tbl
 
 ;	org	$42d50
 

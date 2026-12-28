@@ -3,7 +3,7 @@
 ;	EXEOBJ
 ;	OBJFILE	"acttbl.exe"
 
-	section	code
+	section	acttbl
 
 ;	org	$e6800
 

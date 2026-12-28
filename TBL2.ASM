@@ -3,7 +3,7 @@
 ;	EXEOBJ
 ;	OBJFILE	"tbl2.exe"
 
-	section	code
+	section	tbl2
 
 ;	org	$f0160
 

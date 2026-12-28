@@ -3,7 +3,7 @@
 ;	EXEOBJ
 ;	OBJFILE	"ringact.exe"
 
-	section	code
+	section	ringact
 
 ;	org	$e4300
 

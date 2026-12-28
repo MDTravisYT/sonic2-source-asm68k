@@ -1,6 +1,11 @@
 
-sec1	group	org($000000)
-
+sec1	group	org($00000)	; code
+sec2	group	org($42d50)	; tbl
+sec3	group	org($50000)	; data
+sec4	group	org($e4300)	; ringact
+sec5	group	org($e6800)	; acttbl
+sec6	group	org($f0160)	; tbl2
+	
 	section.w	code,sec1
 
 	include	_built\_obj\MAIN.OBJ
@@ -140,8 +145,13 @@ sec1	group	org($000000)
 	include	_built\_obj\TSWITCH.OBJ
 	include	_built\_obj\TUTA.OBJ
 
+	section.w	tbl,sec2
 	include	_built\_obj\TBL.OBJ
-	include	_built\_obj\TBL2.OBJ
-	include	_built\_obj\ACTTBL.OBJ
-	include	_built\_obj\RINGACT.OBJ
+	section.w	data,sec3
 	include	_built\_obj\DATA\DATA.OBJ
+	section.w	ringact,sec4
+	include	_built\_obj\RINGACT.OBJ
+	section.w	acttbl,sec5
+	include	_built\_obj\ACTTBL.OBJ
+	section.w	tbl2,sec6
+	include	_built\_obj\TBL2.OBJ

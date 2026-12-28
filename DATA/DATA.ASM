@@ -7,7 +7,7 @@
 	include	"macro.lib"
 	list
 
-	section	code
+	section	data
 
 	xdef	playcg,foxcg
 playcg:
