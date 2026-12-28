@@ -92,7 +92,9 @@ ending:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	filldma	$c000,$1000,$0000,1
 ;	filldma	$a000,$1000,$0000,1
 	clr.l	vscroll

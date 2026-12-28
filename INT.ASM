@@ -25,7 +25,9 @@
 ;-------------------------------------------------------
 
 v_int:				;v_int.
+	ifeq	testing	; REMOVE WHEN SHIPPED?
 	trap	#0
+	endif
 	movem.l	d0-d7/a0-a6,-(sp)	;reg. push
 	tst.b	int_flg			;syncro ok .
 	beq.w	no_int
@@ -85,7 +87,9 @@ no_int:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop0:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop0
+	endif
 	bsr.w	sound
 	move.w	#$000,z80busreq		; z80 bus request reset
 	bra.s	inte
@@ -106,7 +110,9 @@ no_int:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop2:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop2
+	endif
 	tst.b	waterflag
 	bne.s	.jump2
 	racdma	colorwk,0,64,2		; color set
@@ -139,7 +145,9 @@ no_int:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop4:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop4
+	endif
 	ravdma	sprbuf,sprbbase,80*8/2,2	;sprite data out
 	bsr.w	sound
 	move.w	#$000,z80busreq		; z80 bus request reset
@@ -166,7 +174,9 @@ stopint:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 
 	bsr.w	swread			; switch read
 
@@ -215,7 +225,9 @@ gameint1:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	bsr.w	swread			; switch read
 	tst.b	colorstop
 	beq.s	.jump1
@@ -288,7 +300,9 @@ gameint2a:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	bsr	swread
 	jsr	sound
 	tst.b	switchlatch
@@ -313,7 +327,9 @@ gameint2:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	bsr.w	swread			; switch read
 	bsr	scrbvertcnt
 	racdma	colorwk,0,64,2		; color set
@@ -522,7 +538,9 @@ dmaint:
 	move.w	#$100,z80busreq		; z80 bus request set
 .i1:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.i1
+	endif
 	jsr	dmactr
 	move.w	#$000,z80busreq		; z80 bus request reset
 	rts
@@ -532,7 +550,9 @@ gameint3:		; WARNING! This INT is use only HAMANO.
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	bsr.w	swread			; switch read
 	tst.b	waterflag
 	bne.s	.jump
@@ -576,7 +596,9 @@ endingint:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	bsr.w	swread			; switch read
 	racdma	colorwk,0,64,2		; color set
 	ravdma	sprbuf,sprbbase,80*8/2,2	;sprite data out
@@ -629,7 +651,9 @@ contint:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	bsr.w	swread			; switch read
 	racdma	colorwk,0,64,2		; color set
 	ravdma	sprbuf,sprbbase,80*8/2,2	;sprite data out
@@ -648,7 +672,9 @@ swcolsprset:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	bsr.w	swread			; switch read
 	tst.b	waterflag
 	bne.s .jump
@@ -688,7 +714,9 @@ h_int:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop1:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop1
+	endif
 	ravdma	sprbuf2,sprbbase,80*8/2,2	;sprite data out
 	move.w	#$000,z80busreq		; z80 bus request reset
 .loop2:

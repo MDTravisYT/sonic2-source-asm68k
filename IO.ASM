@@ -24,7 +24,9 @@ ioinit:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	moveq	#$40,d0
 	move.b	d0,cont_a		; control register a initial
 	move.b	d0,cont_b		; control register b initial
@@ -145,7 +147,9 @@ scrinit:
 	move.w	#$100,z80busreq		; z80 bus request set
 .loop:
 	btst.b	#0,z80busreq
+	ifeq	testing	; REMOVE WHEN SHIPPED
 	bne.s	.loop
+	endif
 	filldma	$0000,$0040,$0000,1
 	filldma	$c000,$1000,$0000,1
 	filldma	$e000,$1000,$0000,1
@@ -164,6 +168,9 @@ scrinit:
 ;	sound initial
 ;-------------------------------------------------------
 soundinit:
+	ifne	testing	; REMOVE WHEN SHIPPED
+	rts
+	endif
 *	rts
 	nop
 	jmp	$ec000
