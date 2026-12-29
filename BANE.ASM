@@ -66,7 +66,7 @@ baneinit:
 	move.l	#banebpat,patbase(a0)
 	move.w	#$0402,sproffset(a0)
 .jump:
-	jmp	dualmodesub
+	jsr	dualmodesub
 
 	move.b	#af_scra,actflg(a0)
 	bset.b	#af_manyspr,actflg(a0)
@@ -164,7 +164,7 @@ banemove:
 	bne.s	.end
 	tst.w	yspeed(a1)
 	bmi.s	.end
-	jmp	atariridesub3
+	jsr	atariridesub3
 	btst.b	d6,cddat(a0)
 	beq.s	.end
 .rideon:
@@ -306,7 +306,7 @@ banemove2:
 	bne.s	.end
 	tst.w	yspeed(a1)
 	bmi.s	.end
-	jmp	atariridesub3
+	jsr	atariridesub3
 
 	btst.b	d6,cddat(a0)		;cd_rideon
 	bne.s	.rideon
